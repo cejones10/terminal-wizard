@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal Wizard - Learn the Command Line</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="crt-overlay"></div>
+
+  <div id="app">
+    <!-- Menu / Dashboard View -->
+    <div id="view-menu" class="view active">
+      <header id="main-header">
+        <div id="ascii-title"></div>
+        <p class="subtitle">Master the Command Line from Zero to Hero</p>
+      </header>
+
+      <nav id="main-nav">
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="lessons">Lessons</button>
+        <button class="nav-btn" data-view="flashcards">Flashcards</button>
+        <button class="nav-btn" data-view="terminal">Terminal</button>
+        <button class="nav-btn" data-view="settings">Settings</button>
+      </nav>
+
+      <div id="dashboard-section" class="section">
+        <div id="stats-bar">
+          <div class="stat">
+            <span class="stat-label">XP</span>
+            <span class="stat-value" id="stat-xp">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Streak</span>
+            <span class="stat-value" id="stat-streak">0 days</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Cards Due</span>
+            <span class="stat-value" id="stat-cards-due">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Progress</span>
+            <span class="stat-value" id="stat-progress">0%</span>
+          </div>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="overall-progress-bar"></div>
+        </div>
+        <div id="module-grid"></div>
+      </div>
+
+      <div id="lessons-section" class="section hidden">
+        <h2 class="section-title">// LESSON MODULES</h2>
+        <div id="lesson-list"></div>
+      </div>
+
+      <div id="flashcards-section" class="section hidden">
+        <h2 class="section-title">// FLASHCARD REVIEW</h2>
+        <div id="flashcard-overview"></div>
+      </div>
+
+      <div id="terminal-section" class="section hidden">
+        <h2 class="section-title">// FREE TERMINAL</h2>
+        <div id="free-terminal" class="terminal-container"></div>
+      </div>
+
+      <div id="settings-section" class="section hidden">
+        <h2 class="section-title">// SETTINGS</h2>
+        <div id="settings-panel"></div>
+      </div>
+    </div>
+
+    <!-- Lesson View -->
+    <div id="view-lesson" class="view">
+      <div id="lesson-header">
+        <button id="lesson-back" class="pixel-btn">← BACK</button>
+        <h2 id="lesson-title"></h2>
+        <div id="lesson-progress-bar-container" class="progress-bar-container">
+          <div class="progress-bar" id="lesson-progress-bar"></div>
+        </div>
+        <span id="lesson-step-count"></span>
+      </div>
+      <div id="lesson-content"></div>
+      <div id="lesson-terminal" class="terminal-container"></div>
+      <div id="lesson-controls">
+        <button id="lesson-prev" class="pixel-btn">← PREV</button>
+        <button id="lesson-next" class="pixel-btn">NEXT →</button>
+        <button id="lesson-check" class="pixel-btn highlight">CHECK ✓</button>
+      </div>
+    </div>
+
+    <!-- Flashcard Review View -->
+    <div id="view-flashcards" class="view">
+      <div id="fc-header">
+        <button id="fc-back" class="pixel-btn">← BACK</button>
+        <h2 id="fc-title">Flashcard Review</h2>
+        <span id="fc-remaining"></span>
+      </div>
+      <div id="fc-card-container">
+        <div id="fc-card" class="fc-card">
+          <div id="fc-card-inner">
+            <div id="fc-front" class="fc-face">
+              <div class="fc-module-tag" id="fc-module-tag"></div>
+              <div id="fc-question"></div>
+            </div>
+            <div id="fc-back" class="fc-face">
+              <div id="fc-answer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="fc-controls">
+        <button id="fc-show" class="pixel-btn highlight">SHOW ANSWER</button>
+        <div id="fc-rating-buttons" class="hidden">
+          <button class="pixel-btn rating-btn" data-quality="0">Blackout</button>
+          <button class="pixel-btn rating-btn" data-quality="2">Wrong</button>
+          <button class="pixel-btn rating-btn" data-quality="3">Hard</button>
+          <button class="pixel-btn rating-btn" data-quality="4">Good</button>
+          <button class="pixel-btn rating-btn" data-quality="5">Easy</button>
+        </div>
+      </div>
+      <div id="fc-summary" class="hidden">
+        <div id="fc-summary-content"></div>
+        <button id="fc-summary-done" class="pixel-btn highlight">DONE</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
